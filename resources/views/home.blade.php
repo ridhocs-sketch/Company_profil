@@ -1,110 +1,132 @@
-@extends('admin.template')
+@extends('layouts.main')
+
+@section('title', 'Beranda')
 
 @section('content')
-<style>
-    .btn-mixue-outline {
-        position: relative;
-        overflow: hidden;
-        background-color: #ffffff;
-        border: 1.5px solid #dc3545;
-        color: #dc3545;
-        font-weight: 500;
-        transition:
-            background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-            color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn-mixue-outline:hover {
-        background-color: #9c0b17;
-        border-color: #9c0b17;
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(156, 11, 23, 0.24);
-    }
-
-    .btn-mixue-outline:active {
-        transform: translateY(0);
-        box-shadow: 0 3px 8px rgba(156, 11, 23, 0.18);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .btn-mixue-outline {
-            transition: none !important;
-        }
-
-        .btn-mixue-outline:hover,
-        .btn-mixue-outline:active {
-            transform: none !important;
-        }
-    }
-</style>
-
-<div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center mb-3 py-3">
-        <div>
-            <h3 class="mb-1">Admin Dashboard</h3>
-            <p class="text-muted mb-0">Ringkasan data dan menu pengelolaan sistem Company Profile Mixue.</p>
-        </div>
-    </div>
-
-    <div class="row g-3 mb-4">
-        <div class="col-md-6 col-xl-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small mb-1">Total Data Menu</div>
-                    <h2 class="fw-bold mb-2">{{ $totalMenu ?? 0 }}</h2>
-                    <a href="{{ route('projects.index') }}" class="btn btn-sm btn-outline-danger">Kelola Menu</a>
+    <!-- HERO SECTION -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container py-3">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-danger-subtle text-mixue fw-semibold px-3 py-2 mb-3">
+                        Mixue Ice Cream & Tea
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        {{ $profile->company_name ?? 'Selamat Datang di Mixue Indonesia' }}
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        {{ $profile->tagline ?? ($profile->description ?? 'Nikmati es krim lembut, milk tea segar, dan berbagai pilihan minuman favorit dengan harga bersahabat.') }}
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ route('products') }}" class="btn btn-mixue px-4 py-2">
+                            Lihat Menu Produk
+                        </a>
+                        <a href="{{ route('about') }}" class="btn btn-outline-secondary px-4 py-2">
+                            Tentang Kami
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        @if(!empty($profile?->image))
+                            <img src="{{ asset('storage/' . $profile->image) }}" alt="{{ $profile->company_name ?? 'Mixue' }}" class="img-fluid w-100" style="max-height: 340px; object-fit: cover;">
+                        @else
+                            <img src="{{ asset('img/ice cream cone.jpg') }}" alt="Mixue Ice Cream Cone" class="img-fluid w-100" style="max-height: 340px; object-fit: cover;">
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small mb-1">Total Artikel / Berita</div>
-                    <h2 class="fw-bold mb-2">{{ $totalArtikel ?? 0 }}</h2>
-                    <a href="{{ route('articles.index') }}" class="btn btn-sm btn-outline-danger">Kelola Artikel</a>
+    <!-- PRODUK UNGGULAN -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Menu Unggulan</h2>
+                    <p class="text-muted mb-0">Pilihan menu favorit yang paling banyak diminati.</p>
                 </div>
+                <a href="{{ route('products') }}" class="btn btn-outline-danger btn-sm">
+                    Semua Menu
+                </a>
             </div>
-        </div>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small mb-1">Total Profil Perusahaan</div>
-                    <h2 class="fw-bold mb-2">{{ $totalProfil ?? 0 }}</h2>
-                    <a href="{{ route('admin.company-profile.index') }}" class="btn btn-sm btn-outline-danger">Kelola Profil</a>
-                </div>
+            <div class="row g-4">
+                @forelse($topProducts ?? [] as $product)
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            @if(!empty($product->image))
+                                <img src="{{ str_starts_with($product->image, 'img/') ? asset($product->image) : asset('storage/' . $product->image) }}"
+                                     alt="{{ $product->name }}"
+                                     class="card-img-top"
+                                     style="height: 210px; object-fit: cover;">
+                            @endif
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge bg-light text-dark border align-self-start mb-2">
+                                    {{ $product->category ?? 'Menu' }}
+                                </span>
+                                <h5 class="card-title fw-bold">{{ $product->name }}</h5>
+                                <p class="card-text text-muted small flex-grow-1">
+                                    {{ \Illuminate\Support\Str::limit($product->description, 95) }}
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <span class="fw-bold text-mixue">{{ $product->price }}</span>
+                                    @if(!empty($product->rating))
+                                        <span class="small text-warning fw-semibold">★ {{ $product->rating }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="alert alert-light border text-center mb-0">
+                            Belum ada data menu unggulan untuk ditampilkan.
+                        </div>
+                    </div>
+                @endforelse
             </div>
         </div>
+    </section>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small mb-1">Total Galeri</div>
-                    <h2 class="fw-bold mb-2">{{ $totalGaleri ?? 0 }}</h2>
-                    <a href="{{ route('admin.galleries.index') }}" class="btn btn-sm btn-outline-danger">Kelola Galeri</a>
-                </div>
+    <!-- ARTIKEL / BERITA TERBARU -->
+    <section class="py-4 pb-5">
+        <div class="container">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Artikel & Promo Terbaru</h2>
+                <p class="text-muted mb-0">Informasi dan kabar terbaru seputar Mixue.</p>
             </div>
-        </div>
-    </div>
 
-    <div class="card shadow-sm">
-        <div class="card-header bg-white fw-semibold py-3">
-            Menu Pengelolaan Sistem
-        </div>
-        <div class="card-body">
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('projects.index') }}" class="btn btn-mixue-outline">Data Menu</a>
-                <a href="{{ route('admin.projects.export-pdf') }}" target="_blank" class="btn btn-mixue-outline">Export PDF Menu</a>
-                <a href="{{ route('articles.index') }}" class="btn btn-mixue-outline">Artikel / Berita</a>
-                <a href="{{ route('admin.company-profile.index') }}" class="btn btn-mixue-outline">Profil Perusahaan</a>
-                <a href="{{ route('admin.galleries.index') }}" class="btn btn-mixue-outline">Galeri</a>
+            <div class="row g-4">
+                @forelse($articles ?? [] as $article)
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            @if(!empty($article->image))
+                                <img src="{{ asset('storage/' . $article->image) }}"
+                                     alt="{{ $article->title }}"
+                                     class="card-img-top"
+                                     style="height: 180px; object-fit: cover;">
+                            @endif
+                            <div class="card-body">
+                                <span class="badge bg-danger-subtle text-mixue mb-2">
+                                    {{ $article->category ?? 'Info' }}
+                                </span>
+                                <h5 class="card-title fw-bold">{{ $article->title }}</h5>
+                                <p class="card-text text-muted small">
+                                    {{ $article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content), 100) }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="alert alert-light border text-center mb-0">
+                            Belum ada artikel atau berita yang dipublikasikan.
+                        </div>
+                    </div>
+                @endforelse
             </div>
         </div>
-    </div>
-</div>
+    </section>
 @endsection
