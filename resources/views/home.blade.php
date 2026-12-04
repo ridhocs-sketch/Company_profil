@@ -27,11 +27,17 @@
                     </div>
                 </div>
                 <div class="col-lg-5">
-                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
                         @if(!empty($profile?->image))
-                            <img src="{{ asset('storage/' . $profile->image) }}" alt="{{ $profile->company_name ?? 'Mixue' }}" class="img-fluid w-100" style="max-height: 340px; object-fit: cover;">
+                            <img src="{{ asset('storage/' . $profile->image) }}"
+                                 alt="{{ $profile->company_name ?? 'Mixue' }}"
+                                 class="img-fluid w-100 p-2"
+                                 style="max-height: 360px; object-fit: contain;">
                         @else
-                            <img src="{{ asset('img/ice cream cone.jpg') }}" alt="Mixue Ice Cream Cone" class="img-fluid w-100" style="max-height: 340px; object-fit: cover;">
+                            <img src="{{ asset('img/ice cream cone.jpg') }}"
+                                 alt="Mixue Ice Cream Cone"
+                                 class="img-fluid w-100 p-2"
+                                 style="max-height: 360px; object-fit: contain;">
                         @endif
                     </div>
                 </div>
