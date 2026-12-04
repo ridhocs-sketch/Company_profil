@@ -37,7 +37,7 @@
                             <img src="{{ asset('img/ice cream cone.jpg') }}"
                                  alt="Mixue Ice Cream Cone"
                                  class="img-fluid w-100 p-2"
-                                 style="max-height: 360px; object-fit: contain;">
+                                 style="max-height: 200px; object-fit: contain;">
                         @endif
                     </div>
                 </div>
